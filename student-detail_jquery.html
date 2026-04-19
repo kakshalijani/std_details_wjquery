@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Profile Form</title>
+
+  <!-- Load jQuery from internet -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    /* Page background and font */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4ff;
+      padding: 30px;
+    }
+
+    /* White box for the form */
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 550px;
+      margin: auto;
+      border: 1px solid #ccc;
+    }
+
+    /* Title style */
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Each form row */
+    .row {
+      margin-bottom: 15px;
+    }
+
+    /* Labels */
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    /* Text / Email / Number inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Red border for wrong input */
+    .wrong {
+      border: 2px solid red !important;
+    }
+
+    /* Small error text */
+    .err {
+      color: red;
+      font-size: 12px;
+      display: none; /* hidden by default */
+    }
+
+    /* Submit button */
+    button {
+      background: #4a90e2;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #2c6fc7;
+    }
+
+    /* Green success message */
+    #successMsg {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      display: none; /* hidden until submit */
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th {
+      background: #4a90e2;
+      color: white;
+      padding: 8px;
+      text-align: left;
+    }
+
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    /* Hide table box at start */
+    #tableBox {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: 25px auto;
+      border: 1px solid #ccc;
+      display: none; /* hidden until first submit */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== FORM BOX ======== -->
+  <div class="box">
+    <h2>Student Profile Form</h2>
+
+    <!-- Student Name -->
+    <div class="row">
+      <label>Student Name *</label>
+      <input type="text" id="name" placeholder="Enter your full name" />
+      <span class="err" id="nameErr">Please enter your name.</span>
+    </div>
+
+    <!-- Email -->
+    <div class="row">
+      <label>Email Address *</label>
+      <input type="email" id="email" placeholder="Enter your email" />
+      <span class="err" id="emailErr">Please enter a valid email.</span>
+    </div>
+
+    <!-- Age -->
+    <div class="row">
+      <label>Age *</label>
+      <input type="number" id="age" placeholder="Enter your age" min="5" max="100" />
+      <span class="err" id="ageErr">Please enter a valid age.</span>
+    </div>
+
+    <!-- Course -->
+    <div class="row">
+      <label>Course *</label>
+      <select id="course">
+        <option value="">-- Select Course --</option>
+        <option>Computer Science</option>
+        <option>Business</option>
+        <option>Engineering</option>
+        <option>Design</option>
+        <option>Mathematics</option>
+      </select>
+      <span class="err" id="courseErr">Please select a course.</span>
+    </div>
+
+    <!-- Gender (Radio Buttons) -->
+    <div class="row">
+      <label>Gender *</label>
+      <input type="radio" name="gender" value="Male" /> Male &nbsp;
+      <input type="radio" name="gender" value="Female" /> Female &nbsp;
+      <input type="radio" name="gender" value="Other" /> Other
+      <br/>
+      <span class="err" id="genderErr">Please select gender.</span>
+    </div>
+
+    <!-- Skill Level (Radio Buttons) -->
+    <div class="row">
+      <label>Skill Level *</label>
+      <input type="radio" name="skill" value="Beginner" /> Beginner &nbsp;
+      <input type="radio" name="skill" value="Intermediate" /> Intermediate &nbsp;
+      <input type="radio" name="skill" value="Advanced" /> Advanced
+      <br/>
+      <span class="err" id="skillErr">Please select skill level.</span>
+    </div>
+
+    <!-- Hobbies (Checkboxes) -->
+    <div class="row">
+      <label>Hobbies</label>
+      <input type="checkbox" name="hobby" value="Reading" /> Reading &nbsp;
+      <input type="checkbox" name="hobby" value="Sports" /> Sports &nbsp;
+      <input type="checkbox" name="hobby" value="Music" /> Music &nbsp;
+      <input type="checkbox" name="hobby" value="Coding" /> Coding &nbsp;
+      <input type="checkbox" name="hobby" value="Traveling" /> Traveling
+    </div>
+
+    <!-- Agree to Terms -->
+    <div class="row">
+      <input type="checkbox" id="terms" />
+      <label style="display:inline; font-weight:normal;">
+        I agree to the terms and conditions *
+      </label>
+      <br/>
+      <span class="err" id="termsErr">You must agree to terms.</span>
+    </div>
+
+    <!-- Submit Button -->
+    <button id="submitBtn">Submit</button>
+
+    <!-- Success Message (shown after submit) -->
+    <div id="successMsg">Profile saved successfully!</div>
+
+  </div><!-- end .box -->
+
+
+  <!-- ======== TABLE BOX ======== -->
+  <div id="tableBox">
+    <h2>Saved Student Profiles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Course</th>
+          <th>Hobbies</th>
+          <th>Skill</th>
+          <th>Terms</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Rows added here by jQuery -->
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ======== JQUERY CODE ======== -->
+  <script>
+
+    // Wait until page is fully loaded, then run our code
+    $(document).ready(function () {
+
+
+      // ---- STEP 1: Load saved data from localStorage when page opens ----
+
+      // localStorage saves data even after page refresh
+      // We get the saved list, or use empty [] if nothing saved yet
+      var studentList = JSON.parse(localStorage.getItem("students")) || [];
+
+      // If we already have students saved, show the table
+      if (studentList.length > 0) {
+        showTable();       // show table box
+        renderTable();     // fill table with saved data
+      }
+
+
+      // ---- STEP 2: When Submit button is clicked ----
+
+      $("#submitBtn").click(function () {
+
+        // First, check if form is valid
+        var isValid = validateForm();
+
+        // If not valid, stop here
+        if (!isValid) {
+          return;
+        }
+
+        // ---- STEP 3: Collect all form values ----
+
+        var name   = $("#name").val();           // get name input
+        var email  = $("#email").val();          // get email input
+        var age    = $("#age").val();            // get age input
+        var course = $("#course").val();         // get selected course
+        var gender = $("input[name='gender']:checked").val();  // get selected radio
+        var skill  = $("input[name='skill']:checked").val();   // get selected radio
+
+        // Get all checked hobbies and join them with comma
+        var hobbies = [];
+        $("input[name='hobby']:checked").each(function () {
+          hobbies.push($(this).val());  // add each checked hobby to array
+        });
+        var hobbiesText = hobbies.join(", ");   // "Reading, Music, Coding"
+
+        var terms = "Yes";  // we already checked this in validation
+
+
+        // ---- STEP 4: Make a student object ----
+
+        var student = {
+          name:    name,
+          email:   email,
+          age:     age,
+          gender:  gender,
+          course:  course,
+          hobbies: hobbiesText,
+          skill:   skill,
+          terms:   terms
+        };
+
+
+        // ---- STEP 5: Save to localStorage ----
+
+        studentList.push(student);  // add new student to the list
+        localStorage.setItem("students", JSON.stringify(studentList));  // save list
+
+
+        // ---- STEP 6: Show success message with animation ----
+
+        $("#successMsg").slideDown(400);  // slide down green message
+
+        // Hide the success message after 2.5 seconds
+        setTimeout(function () {
+          $("#successMsg").slideUp(400);
+        }, 2500);
+
+
+        // ---- STEP 7: Show and update the table ----
+
+        showTable();     // make table box visible
+        renderTable();   // redraw table with all students
+
+
+        // ---- STEP 8: Reset the form ----
+
+        $("#name").val("");                           // clear name
+        $("#email").val("");                          // clear email
+        $("#age").val("");                            // clear age
+        $("#course").val("");                         // reset dropdown
+        $("input[name='gender']").prop("checked", false);   // uncheck radio
+        $("input[name='skill']").prop("checked", false);    // uncheck radio
+        $("input[name='hobby']").prop("checked", false);    // uncheck checkboxes
+        $("#terms").prop("checked", false);           // uncheck terms
+
+      }); // end click
+
+
+      // ---- FUNCTION: Show the table box with animation ----
+
+      function showTable() {
+        $("#tableBox").slideDown(500);  // smooth slide down
+      }
+
+
+      // ---- FUNCTION: Draw all rows in the table ----
+
+      function renderTable() {
+        $("#tableBody").empty();  // clear old rows first
+
+        // Loop through every student in the list
+        for (var i = 0; i < studentList.length; i++) {
+          var s = studentList[i];  // current student
+
+          // Build one table row using student data
+          var row = "<tr>" +
+            "<td>" + s.name    + "</td>" +
+            "<td>" + s.email   + "</td>" +
+            "<td>" + s.age     + "</td>" +
+            "<td>" + s.gender  + "</td>" +
+            "<td>" + s.course  + "</td>" +
+            "<td>" + (s.hobbies || "None") + "</td>" +
+            "<td>" + s.skill   + "</td>" +
+            "<td>" + s.terms   + "</td>" +
+          "</tr>";
+
+          // Add this row to the table body
+          $("#tableBody").append(row);
+        }
+
+        // Animate the last added row (newest student)
+        $("#tableBody tr:last").hide().fadeIn(600);
+      }
+
+
+      // ---- FUNCTION: Validate the form ----
+
+      function validateForm() {
+        var ok = true;  // assume form is good
+
+        // Hide all error messages first
+        $(".err").hide();
+
+        // Remove red border from all inputs
+        $("input, select").removeClass("wrong");
+
+
+        // Check: Name must not be empty
+        if ($("#name").val().trim() === "") {
+          $("#nameErr").show();         // show error text
+          $("#name").addClass("wrong"); // red border
+          ok = false;
+        }
+
+        // Check: Email must have @ and .
+        var email = $("#email").val().trim();
+        if (email === "" || !email.includes("@") || !email.includes(".")) {
+          $("#emailErr").show();
+          $("#email").addClass("wrong");
+          ok = false;
+        }
+
+        // Check: Age must be between 5 and 100
+        var age = parseInt($("#age").val());
+        if (isNaN(age) || age < 5 || age > 100) {
+          $("#ageErr").show();
+          $("#age").addClass("wrong");
+          ok = false;
+        }
+
+        // Check: Course must be selected
+        if ($("#course").val() === "") {
+          $("#courseErr").show();
+          $("#course").addClass("wrong")
+          ok = false;
+        }
+
+        // Check: Gender radio must be selected
+        if ($("input[name='gender']:checked").length === 0) {
+          $("#genderErr").show();
+          ok = false;
+        }
+
+        // Check: Skill radio must be selected
+        if ($("input[name='skill']:checked").length === 0) {
+          $("#skillErr").show();
+          ok = false;
+        }
+
+        // Check: Terms checkbox must be checked
+        if (!$("#terms").is(":checked")) {
+          $("#termsErr").show();
+          ok = false;
+        }
+
+        return ok;  // true = all good, false = has errors
+      }
+
+
+    }); // end document.ready
+
+  </script>
+
+</body>
+</html>
